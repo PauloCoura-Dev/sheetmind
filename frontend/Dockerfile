@@ -1,3 +1,9 @@
+# Usado só pelo docker-compose local; o build de produção continua sendo o último estágio.
+FROM node:20-alpine AS dev
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+
 FROM node:20-alpine AS builder
 WORKDIR /app
 COPY package*.json ./

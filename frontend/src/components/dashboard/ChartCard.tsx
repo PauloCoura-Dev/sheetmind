@@ -60,8 +60,8 @@ export default function ChartCard({ chart }: ChartCardProps) {
               nameKey={chart.name_key ?? "name"}
               cx="50%"
               cy="50%"
-              outerRadius={90}
-              label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+              outerRadius="65%"
+              label={({ percent }) => `${(percent * 100).toFixed(0)}%`}
               labelLine={false}
             >
               {(chart.data as Record<string, unknown>[]).map((_, index) => (
@@ -69,12 +69,13 @@ export default function ChartCard({ chart }: ChartCardProps) {
               ))}
             </Pie>
             <Tooltip />
+            <Legend wrapperStyle={{ fontSize: 11 }} />
           </PieChart>
         ) : (
           <ScatterChart>
             <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
-            <XAxis dataKey="x" name={chart.x_key} tick={{ fontSize: 11 }} />
-            <YAxis dataKey="y" name={chart.y_key} tick={{ fontSize: 11 }} />
+            <XAxis type="number" dataKey="x" name={chart.x_key} tick={{ fontSize: 11 }} />
+            <YAxis type="number" dataKey="y" name={chart.y_key} tick={{ fontSize: 11 }} />
             <Tooltip cursor={{ strokeDasharray: "3 3" }} />
             <Scatter
               data={chart.data as Record<string, unknown>[]}
